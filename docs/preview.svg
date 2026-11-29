@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440">
+  <rect width="880" height="440" rx="12" fill="#F8F9FB"/>
+  <rect x="20" y="18" width="840" height="404" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <!-- Window Title Bar -->
+  <rect x="20" y="18" width="840" height="36" rx="10" fill="#F1F3F6"/>
+  <rect x="20" y="42" width="840" height="12" fill="#F1F3F6"/>
+  <circle cx="42" cy="36" r="5.5" fill="#EF4444"/>
+  <circle cx="60" cy="36" r="5.5" fill="#F59E0B"/>
+  <circle cx="78" cy="36" r="5.5" fill="#10B981"/>
+  <text x="440" y="41" text-anchor="middle" font-family="Segoe UI, PingFang SC, sans-serif" font-size="13" font-weight="600" fill="#111827">SoundGrid — Game Audio Version Matrix &amp; Engine Sync</text>
+
+  <!-- Table Border -->
+  <rect x="36" y="68" width="808" height="270" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+  <!-- Header Row -->
+  <rect x="36" y="68" width="808" height="34" fill="#F1F3F6"/>
+  <line x1="36" y1="102" x2="844" y2="102" stroke="#D1D5DB" stroke-width="1"/>
+  <!-- Frozen Left ID Header -->
+  <text x="50" y="90" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#111827">Sound ID (4)</text>
+  <line x1="256" y1="68" x2="256" y2="338" stroke="#D1D5DB" stroke-width="1"/>
+  <!-- Version Headers -->
+  <text x="306" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#111827">v0</text>
+  <line x1="356" y1="68" x2="356" y2="338" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="406" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#111827">v1</text>
+  <line x1="456" y1="68" x2="456" y2="338" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="506" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#111827">v2</text>
+  <line x1="556" y1="68" x2="556" y2="338" stroke="#D1D5DB" stroke-width="1"/>
+  <!-- Frozen Right Notes Header -->
+  <text x="572" y="90" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#111827">Notes</text>
+  <rect x="782" y="74" width="50" height="22" rx="4" fill="#FFFFFF" stroke="#D1D5DB"/>
+  <text x="807" y="89" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#4B5563">Clear</text>
+
+  <!-- Row 1: sdUiClick -->
+  <rect x="36" y="102" width="220" height="36" fill="#F1F3F6"/>
+  <text x="50" y="125" font-family="Consolas, monospace" font-size="12" fill="#111827">sdUiClick</text>
+  <rect x="256" y="102" width="100" height="36" fill="#FFFFFF"/>
+  <text x="306" y="125" text-anchor="middle" font-size="14" fill="#9CA3AF">○</text>
+  <rect x="356" y="102" width="100" height="36" fill="#DBEAFE"/>
+  <text x="406" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB">●</text>
+  <rect x="456" y="102" width="100" height="36" fill="#FFFFFF"/>
+  <text x="506" y="125" text-anchor="middle" font-size="14" fill="#9CA3AF">○</text>
+  <rect x="556" y="102" width="288" height="36" fill="#FFFFFF"/>
+  <text x="572" y="125" font-family="Segoe UI, sans-serif" font-size="12" fill="#9CA3AF">+ Note</text>
+  <line x1="36" y1="138" x2="844" y2="138" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- Row 2: bgmBattle (Loop + Playing) -->
+  <rect x="36" y="138" width="220" height="36" fill="#F6F7F9"/>
+  <text x="50" y="161" font-family="Consolas, monospace" font-size="12" fill="#111827">bgmBattle</text>
+  <text x="242" y="161" text-anchor="end" font-size="12" font-weight="700" fill="#2563EB">↻</text>
+  <rect x="256" y="138" width="100" height="36" fill="#FAFBFC"/>
+  <text x="306" y="161" text-anchor="middle" font-size="14" fill="#9CA3AF">○</text>
+  <rect x="356" y="138" width="100" height="36" fill="#FAFBFC"/>
+  <rect x="456" y="138" width="100" height="36" fill="#D1FAE5"/>
+  <text x="506" y="161" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">♪</text>
+  <rect x="556" y="138" width="288" height="36" fill="#FAFBFC"/>
+  <text x="572" y="161" font-family="Segoe UI, sans-serif" font-size="12" fill="#9CA3AF">+ Note</text>
+  <text x="826" y="161" text-anchor="middle" font-size="13" font-weight="700" fill="#2563EB">↶</text>
+  <line x1="36" y1="174" x2="844" y2="174" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- Row 3: sdBossRoar (Unused + Note) -->
+  <rect x="36" y="174" width="220" height="36" fill="#F1F3F6"/>
+  <text x="50" y="197" font-family="Consolas, monospace" font-size="12" fill="#B45309">sdBossRoar</text>
+  <text x="242" y="197" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#B45309">Unused</text>
+  <rect x="256" y="174" width="100" height="36" fill="#FFFFFF"/>
+  <text x="306" y="197" text-anchor="middle" font-size="14" fill="#9CA3AF">○</text>
+  <rect x="356" y="174" width="100" height="36" fill="#DBEAFE"/>
+  <text x="406" y="197" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB">●</text>
+  <rect x="456" y="174" width="100" height="36" fill="#FFFFFF"/>
+  <rect x="556" y="174" width="288" height="36" fill="#FFFBEB"/>
+  <text x="572" y="197" font-family="Segoe UI, sans-serif" font-size="12" fill="#B45309">Need heavier sub-bass…</text>
+  <text x="826" y="197" text-anchor="middle" font-size="13" font-weight="700" fill="#4B5563">×</text>
+  <line x1="36" y1="210" x2="844" y2="210" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- Row 4: sdCoinPick -->
+  <rect x="36" y="210" width="220" height="36" fill="#F6F7F9"/>
+  <text x="50" y="233" font-family="Consolas, monospace" font-size="12" fill="#111827">sdCoinPick</text>
+  <rect x="256" y="210" width="100" height="36" fill="#FAFBFC"/>
+  <text x="306" y="233" text-anchor="middle" font-size="14" fill="#9CA3AF">○</text>
+  <rect x="356" y="210" width="100" height="36" fill="#FAFBFC"/>
+  <text x="406" y="233" text-anchor="middle" font-size="14" fill="#9CA3AF">○</text>
+  <rect x="456" y="210" width="100" height="36" fill="#DBEAFE"/>
+  <text x="506" y="233" text-anchor="middle" font-size="14" font-weight="700" fill="#2563EB">●</text>
+  <rect x="556" y="210" width="288" height="36" fill="#FAFBFC"/>
+  <text x="572" y="233" font-family="Segoe UI, sans-serif" font-size="12" fill="#9CA3AF">+ Note</text>
+  <line x1="36" y1="246" x2="844" y2="246" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- Footer Row 1: Status -->
+  <text x="38" y="362" font-family="Segoe UI, sans-serif" font-size="12" fill="#4B5563">4/4 selected · Godot (MyIndieGame) · Unused: 1 · Notes: 1 · ♪ bgmBattle [v2]</text>
+  <!-- Footer Row 2: Action Buttons -->
+  <g font-family="Segoe UI, sans-serif" font-size="11" fill="#111827">
+    <rect x="280" y="376" width="54" height="28" rx="5" fill="#FFFFFF" stroke="#D1D5DB"/><text x="307" y="394" text-anchor="middle">Lang</text>
+    <rect x="340" y="376" width="54" height="28" rx="5" fill="#FFFFFF" stroke="#D1D5DB"/><text x="367" y="394" text-anchor="middle">Stop</text>
+    <rect x="400" y="376" width="60" height="28" rx="5" fill="#FFFFFF" stroke="#D1D5DB"/><text x="430" y="394" text-anchor="middle">Folder</text>
+    <rect x="466" y="376" width="62" height="28" rx="5" fill="#FFFFFF" stroke="#D1D5DB"/><text x="497" y="394" text-anchor="middle">Refresh</text>
+    <rect x="534" y="376" width="58" height="28" rx="5" fill="#FFFFFF" stroke="#D1D5DB"/><text x="563" y="394" text-anchor="middle">Merge</text>
+    <rect x="598" y="376" width="84" height="28" rx="5" fill="#FFFFFF" stroke="#D1D5DB"/><text x="640" y="394" text-anchor="middle">Rework List</text>
+    <rect x="688" y="376" width="68" height="28" rx="5" fill="#FFFFFF" stroke="#D1D5DB"/><text x="722" y="394" text-anchor="middle">AI Guide</text>
+    <rect x="762" y="376" width="82" height="28" rx="5" fill="#2563EB"/><text x="803" y="394" text-anchor="middle" font-weight="700" fill="#FFFFFF">Auto Apply</text>
+  </g>
+</svg>
