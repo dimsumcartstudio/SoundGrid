@@ -1,0 +1,38 @@
+name: Issue Auto-Triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome & collect diagnostic checklist
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.issue.body || "";
+            const hasOS = /windows|macos|mac|linux|win11|win10/i.test(body);
+            const hasEngine = /gms2|gamemaker|godot|unity|unreal|ue4|ue5/i.test(body);
+            const missing = [];
+            if (!hasOS) missing.push("- **OS / Python version** (e.g. Windows 11 / macOS 14, Python 3.12)");
+            if (!hasEngine) missing.push("- **Target Engine** (GMS2 / Godot / Unity / Unreal Engine)");
+
+            const extra = missing.length > 0
+              ? `\nTo help diagnose faster, please reply with:\n${missing.join("\n")}\n`
+              : "";
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.name,
+              issue_number: context.issue.number,
+              body: [
+                `Thanks for reporting this issue on **SoundGrid**!`,
+                extra,
+                `If this relates to audio playback (\`.ogg\`) or engine sync, please attach the exact error message or console output.`
+              ].join("\n")
+            });
