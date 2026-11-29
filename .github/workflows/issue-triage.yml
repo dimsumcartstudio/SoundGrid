@@ -1,38 +1,145 @@
-name: Issue Auto-Triage
+name: Adaptive Monthly Issue Check
 
 on:
-  issues:
-    types: [opened]
+  schedule:
+    # Daily lightweight gate; actual check only runs when next_check_at is reached
+    - cron: "0 2 * * *"
+  workflow_dispatch:
 
 permissions:
   issues: write
+  contents: read
 
 jobs:
-  triage:
+  adaptive-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Welcome & collect diagnostic checklist
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Evaluate adaptive schedule & check issues if due
         uses: actions/github-script@v7
         with:
           script: |
-            const body = context.payload.issue.body || "";
-            const hasOS = /windows|macos|mac|linux|win11|win10/i.test(body);
-            const hasEngine = /gms2|gamemaker|godot|unity|unreal|ue4|ue5/i.test(body);
-            const missing = [];
-            if (!hasOS) missing.push("- **OS / Python version** (e.g. Windows 11 / macOS 14, Python 3.12)");
-            if (!hasEngine) missing.push("- **Target Engine** (GMS2 / Godot / Unity / Unreal Engine)");
+            const { execFileSync } = require("child_process");
+            const owner = context.repo.owner;
+            const repo = context.repo.name;
+            const STATE_TITLE = "[SoundGrid Bot] Adaptive Check State";
 
-            const extra = missing.length > 0
-              ? `\nTo help diagnose faster, please reply with:\n${missing.join("\n")}\n`
-              : "";
+            // 1. Fetch current stars
+            const repoInfo = await github.rest.repos.get({ owner, repo });
+            const currStars = repoInfo.data.stargazers_count || 0;
 
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.name,
-              issue_number: context.issue.number,
-              body: [
-                `Thanks for reporting this issue on **SoundGrid**!`,
-                extra,
-                `If this relates to audio playback (\`.ogg\`) or engine sync, please attach the exact error message or console output.`
-              ].join("\n")
+            // 2. Locate or initialize closed state issue
+            const closedIssues = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: "closed",
+              per_page: 50
             });
+            let stateIssue = closedIssues.data.find(i => i.title === STATE_TITLE);
+            let prevState = {};
+            if (stateIssue && stateIssue.body) {
+              const m = stateIssue.body.match(/```json\s*([\s\S]*?)```/);
+              if (m) {
+                try { prevState = JSON.parse(m[1]); } catch (_) {}
+              }
+            }
+
+            // 3. Evaluate adaptive interval using .github/scripts/adaptive_schedule.py
+            const rawOut = execFileSync("python", [".github/scripts/adaptive_schedule.py"], {
+              env: {
+                ...process.env,
+                SSM_STATE_JSON: Object.keys(prevState).length ? JSON.stringify(prevState) : "",
+                SSM_CURR_STARS: String(currStars)
+              },
+              encoding: "utf8"
+            });
+            const decision = JSON.parse(rawOut);
+            core.info(`Adaptive decision: should_run=${decision.should_run}, reason=${decision.reason}`);
+
+            if (!decision.should_run) {
+              return;
+            }
+
+            // 4. Perform monthly/adaptive open issue check (never triggered on issue open)
+            const openIssues = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: "open",
+              per_page: 100
+            });
+            let triaged = 0;
+            for (const iss of openIssues.data) {
+              if (iss.pull_request) continue;
+              const comments = await github.rest.issues.listComments({
+                owner,
+                repo,
+                issue_number: iss.number,
+                per_page: 20
+              });
+              const alreadyReplied = comments.data.some(c => (c.body || "").includes("SoundGrid Monthly Check"));
+              if (alreadyReplied) continue;
+
+              const body = iss.body || "";
+              const hasOS = /windows|macos|mac|linux|win11|win10/i.test(body);
+              const hasEngine = /gms2|gamemaker|godot|unity|unreal|ue4|ue5/i.test(body);
+              const missing = [];
+              if (!hasOS) missing.push("- **OS / Python version** (e.g. Windows 11 / macOS 14, Python 3.12)");
+              if (!hasEngine) missing.push("- **Target Engine** (GMS2 / Godot / Unity / Unreal Engine)");
+
+              if (missing.length > 0) {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: iss.number,
+                  body: [
+                    `<!-- SoundGrid Monthly Check -->`,
+                    `Thanks for reporting this issue on **SoundGrid**!`,
+                    ``,
+                    `To help us diagnose faster during the next check cycle, please reply with:`,
+                    ...missing
+                  ].join("\n")
+                });
+                triaged++;
+              }
+            }
+
+            // 5. Persist updated adaptive schedule state
+            const newBody = [
+              `Automated adaptive schedule state for SoundGrid (managed by GitHub Actions).`,
+              ``,
+              `\`\`\`json`,
+              JSON.stringify(decision.new_state, null, 2),
+              `\`\`\``,
+              ``,
+              `Last decision: ${decision.reason} | Open issues checked: ${openIssues.data.length} | Prompted: ${triaged}`
+            ].join("\n");
+
+            if (!stateIssue) {
+              const created = await github.rest.issues.create({
+                owner,
+                repo,
+                title: STATE_TITLE,
+                body: newBody
+              });
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: created.data.number,
+                state: "closed"
+              });
+            } else {
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: stateIssue.number,
+                body: newBody,
+                state: "closed"
+              });
+            }
