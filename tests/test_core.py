@@ -494,6 +494,40 @@ class SoundSetMasterCoreTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 merge_sound_versions(reloaded, "v2", keep_versions={"v2"})
 
+    def test_adaptive_schedule_rules(self) -> None:
+        import importlib.util
+        from datetime import datetime, timedelta, timezone
+
+        spec = importlib.util.spec_from_file_location(
+            "adaptive_schedule",
+            Path(__file__).resolve().parent.parent / ".github" / "scripts" / "adaptive_schedule.py",
+        )
+        mod = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(mod)
+
+        # 1. Single-digit star change -> interval x2 (30 -> 60)
+        iv1, _ = mod.compute_next_interval(prev_stars=2, curr_stars=5, current_interval_days=30)
+        self.assertEqual(iv1, 60)
+
+        # 2. Star count jumps a digit (10 -> 100, digit_diff = 1) -> interval / 2 (60 -> 30)
+        iv2, _ = mod.compute_next_interval(prev_stars=10, curr_stars=100, current_interval_days=60)
+        self.assertEqual(iv2, 30)
+
+        # 3. Same digit tier with >= 10 growth (120 -> 150) -> gradually recovers toward 30 (e.g. 60 -> 45)
+        iv3, _ = mod.compute_next_interval(prev_stars=120, curr_stars=150, current_interval_days=60)
+        self.assertEqual(iv3, 45)
+
+        # 4. Not due yet -> should_run=False
+        now = datetime(2026, 12, 1, 2, 0, tzinfo=timezone.utc)
+        st = {
+            "prev_stars": 5,
+            "interval_days": 30,
+            "next_check_at": (now + timedelta(days=10)).isoformat(),
+        }
+        res_skip = mod.evaluate_schedule(st, curr_stars=6, now_utc=now)
+        self.assertFalse(res_skip["should_run"])
+
     def test_unreal_validate_incremental_apply_and_import_script(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             ws = Path(tmp)
