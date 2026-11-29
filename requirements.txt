@@ -1,0 +1,3 @@
+# SoundGrid has zero mandatory third-party dependencies (runs on Python 3.9+ stdlib & tkinter).
+# Optional: built-in cross-platform .ogg decoding (can also be auto-installed from inside the app).
+miniaudio>=1.59

@@ -1,0 +1,24 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# SoundGrid local user state & per-folder selection/snapshot caches (never commit)
+.sound_set_selection.json
+.sound_set_applied.json
+*.ssm.bak
+*.bak
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Build / Packaging artifacts
+build/
+dist/
+*.spec
